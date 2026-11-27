@@ -626,3 +626,13 @@ h3{font-weight:700;color:var(--charcoal);font-size:19px;line-height:1.4}
 
 /* Traditional Chinese page: system CJK fonts carry the Hong Kong / Taiwan glyph forms */
 :lang(zh-Hant){font-family:'Inter','Noto Sans HK','Noto Sans TC','PingFang HK','PingFang TC','Microsoft JhengHei','Noto Sans CJK HK','Noto Sans CJK TC','Helvetica Neue',Helvetica,Arial,sans-serif}
+
+/* ============================================================
+   v20261127 — Berlin 2027 confirmed, Hong Kong venue, forms of support.
+   Header lockup one step larger. The VI size ladder is applied in device
+   pixels (srcset): the five-line master wherever the screen resolves it,
+   the three-line and one-line lockups below that.
+   ============================================================ */
+.brand img{height:54px}
+@media (max-width:1020px){.brand img{height:44px}}
+@media (max-width:760px){.brand img{height:40px}}
