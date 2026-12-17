@@ -645,3 +645,48 @@ h3{font-weight:700;color:var(--charcoal);font-size:19px;line-height:1.4}
 @media (min-width:1021px){.recent-card.wide.flip{grid-template-columns:1fr 1.18fr}.recent-card.wide.flip .recent-photo{order:2}}
 .programme p.movements{font-size:12.5px;margin-top:5px;opacity:.86}
 @media (min-width:1021px) and (max-width:1180px){.classic-home .nav{gap:16px}.classic-home .nav-links{gap:15px}}
+
+/* ============================================================
+   v20261217 — photographs inside cards: set in from the card edge
+   with one even margin, the same radius on all four corners, and
+   caption, heading and text on the same left line as the photograph.
+   Captions, type and colours are the existing ones.
+   ============================================================ */
+:root{--photo-inset:18px;--photo-radius:10px}
+@media (max-width:760px){:root{--photo-inset:14px;--photo-radius:9px}}
+
+/* home, "2026 in review": the four cards */
+.recent-card .recent-photo{margin:var(--photo-inset) var(--photo-inset) 0;overflow:visible;background:transparent}
+.recent-card .recent-photo img{border-radius:var(--photo-radius)}
+.recent-card .recent-photo figcaption{padding:10px 0 0}
+.recent-card .recent-copy{padding:18px var(--photo-inset) 28px}
+@media (min-width:1021px){
+  .recent-card.wide .recent-photo{margin:var(--photo-inset)}
+  .recent-card.wide .recent-copy{padding:36px 44px 36px 26px}
+  .recent-card.wide.flip .recent-copy{padding:36px 26px 36px 44px}
+}
+@media (max-width:1020px){.recent-card.wide .recent-copy{padding:18px var(--photo-inset) 28px}}
+
+/* home, board portrait */
+.board{gap:34px}
+.board .photo{margin:var(--photo-inset) 0 var(--photo-inset) var(--photo-inset);height:auto;align-self:stretch;border-radius:var(--photo-radius);overflow:hidden}
+@media (max-width:1020px){
+  .board{gap:0}
+  .board .photo{margin:var(--photo-inset) var(--photo-inset) 0}
+  .board .bio{padding:24px var(--photo-inset) 30px}
+}
+
+/* home, photograph in the "about" section */
+.classic-home #about .recent-photo{background:var(--card);border:1px solid var(--line)}
+.classic-home #about .recent-photo img{width:calc(100% - 2*var(--photo-inset));margin:var(--photo-inset) var(--photo-inset) 0;border-radius:var(--photo-radius)}
+.classic-home #about .recent-photo figcaption{padding:10px var(--photo-inset) 16px}
+
+/* home, the four small tiles */
+.latest-gallery figure img{width:calc(100% - 20px);margin:10px 10px 0;border-radius:8px}
+.latest-gallery figure:hover img{transform:none}
+.latest-gallery figure figcaption{padding:8px 10px 10px}
+
+/* archive pages, photo cards */
+.archive-page .gallery figure img{width:calc(100% - 2*var(--photo-inset));margin:var(--photo-inset) var(--photo-inset) 0;border-radius:var(--photo-radius)}
+.archive-page .gallery figure:hover img{transform:none}
+.archive-page .gallery figcaption{padding:0 var(--photo-inset) 16px}
