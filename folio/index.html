@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
-<meta name="viyaf-release" content="20261231-folio-5">
+<meta name="viyaf-release" content="20261231-folio-6">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#070C27">
 <meta name="format-detection" content="telephone=no">
@@ -65,7 +65,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#070C27;color:#F5F0E4;
 <button id="mus" class="off" aria-label="音樂" aria-pressed="false"><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"><ellipse cx="5.6" cy="13" rx="2.7" ry="2" transform="rotate(-22 5.6 13)" fill="currentColor" stroke="none"/><path d="M8 12.3V1.9c.7 2.6 4.6 2.8 4.2 6.9"/><path class="no" d="M2 2.2l13 13"/></svg></button>
 <a id="qr" href="https://www.viyaf.org/zh/verify/" target="_blank" rel="noopener" draggable="false" aria-label="機構登記與代表權，viyaf.org/zh/verify"></a>
 <div id="tip">左滑翻頁 · 輕觸琴鍵看各檔</div></div>
-</div><audio id="au" src="cello.m4a" loop preload="none"></audio><div id="wait"></div><div id="msg"></div></div>
+</div><audio id="au" src="cello.m4a?v=6" loop preload="none"></audio><div id="wait"></div><div id="msg"></div></div>
 <noscript><style>#wait{display:none}#ns{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:17px;line-height:2;color:#F1DFAA}</style><div id="ns"><p>請點右上角「⋯」，<br>選擇在瀏覽器中開啟。</p></div></noscript>
 <div id="zoom"><img alt=""></div>
 <script>
@@ -171,6 +171,8 @@ addEventListener('resize',function(){fit();if(!busy&&!drag)rest()});
 /* music: a soft piano piece. It starts as soon as the phone allows it (in WeChat by itself, elsewhere with the first touch), but not before the light pages are here;
    it is silent while the page is out of sight. The note switches it off and on. */
 var tune=true,away=false;
+/* a computer's loudspeakers give the low notes a phone leaves out: 4 dB less there. Telephones play the file as it is (an iPhone ignores this value) */
+try{if(matchMedia('(pointer:fine)').matches)au.volume=.63}catch(x){}
 function sound(){mus.classList.toggle('off',au.paused);mus.setAttribute('aria-pressed',au.paused?'false':'true')}
 function start_(){var p=au.play();if(p&&p.catch)p.catch(function(){})}
 function play(){if(tune&&au.paused&&ready&&!document.hidden&&(!LOAD.light||LOAD.light()))start_()}
