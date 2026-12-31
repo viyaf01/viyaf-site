@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
-<meta name="viyaf-release" content="20261230-folio-2">
+<meta name="viyaf-release" content="20261231-folio-3">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#070C27">
 <meta name="format-detection" content="telephone=no">
@@ -22,7 +22,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#070C27;color:#F5F0E4;
 .sheet>div::before,#wait::before{content:"";position:absolute;left:50%;top:46%;width:84px;height:29px;margin-left:-42px;background:repeating-linear-gradient(180deg,var(--gold) 0 1px,transparent 1px 7px);opacity:.75;-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);animation:staff 2.2s cubic-bezier(.45,0,.3,1) .35s infinite}
 @keyframes staff{0%{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0)}45%,60%{-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0)}100%{-webkit-clip-path:inset(0 0 0 100%);clip-path:inset(0 0 0 100%)}}
 #wait{position:absolute;inset:0;transition:opacity .4s}#wait.off{opacity:0;pointer-events:none}#wait.off::before{animation:none}
-.sheet img,.back img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none;pointer-events:none}
+/* the pictures are half a page wider than the page (a quarter on either side): on a phone they fill the whole screen, in the book on a desktop the sheet cuts them at the page */
+.sheet img,.back img{position:absolute;left:calc(var(--x,0px) - var(--w,360px)/4);top:var(--y,0);width:calc(var(--w,360px)*1.5);height:var(--h,100%);max-width:none;display:block;-webkit-user-drag:none;pointer-events:none}
+#book.full,#book.full .sheet{border-radius:0;box-shadow:none}
+#area{position:absolute;z-index:6;left:var(--x,0);top:var(--y,0);width:var(--w,100%);height:var(--h,100%);pointer-events:none}
 .sheet img:not([src]),.back img:not([src]){visibility:hidden}
 #under{z-index:1}#top{z-index:2}
 #shade{position:absolute;top:0;bottom:0;left:0;width:30%;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(2,4,16,.62),rgba(2,4,16,.20) 38%,rgba(2,4,16,0));will-change:transform,opacity}
@@ -34,12 +37,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#070C27;color:#F5F0E4;
 #menu{position:absolute;z-index:6;right:11.2%;top:1.1%;width:44px;height:44px;margin:-6px -6px 0 0;padding:0;border:0;background:none;color:var(--gold);cursor:pointer;opacity:0;transition:opacity .3s;pointer-events:none}
 #menu.on{opacity:.92;pointer-events:auto}
 #menu svg{display:block;margin:auto;width:17px;height:15px}
-#qr{position:absolute;z-index:5;left:6.1%;top:83%;width:78%;height:9.6%;display:none}
+#qr{position:absolute;z-index:5;pointer-events:auto;left:6.1%;top:83%;width:78%;height:9.6%;display:none}
 #tip{position:absolute;z-index:7;left:50%;bottom:calc(2.82% - 15px);transform:translate(-50%,8px);padding:8px 16px;border-radius:99px;background:rgba(7,12,39,.94);border:1px solid rgba(217,188,116,.6);font-size:13px;line-height:1;letter-spacing:.08em;color:#F1DFAA;white-space:nowrap;opacity:0;transition:opacity .45s,transform .45s;pointer-events:none}
 #tip.on{opacity:1;transform:translate(-50%,0)}
 #zoom{position:fixed;inset:0;z-index:20;background:#070C27;overflow:auto;-webkit-overflow-scrolling:touch;display:none;touch-action:pan-x pan-y pinch-zoom}
 #zoom.on{display:block}
-#zoom img{display:block;width:230%;max-width:none}
+#zoom img{display:block;max-width:none;object-fit:cover}
 #msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.9;letter-spacing:.06em;color:#F1DFAA;padding:30px}
 </style>
 </head>
@@ -49,15 +52,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#070C27;color:#F5F0E4;
 <div class="sheet" id="top"><div><img alt=""></div></div>
 <div id="shade"></div>
 <div class="back" id="back"><div class="bi"><img alt=""></div><i></i></div>
-<button id="menu" aria-label="回到一覽"><svg viewBox="0 0 17 15" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M0 1h17M0 4.25h17M0 7.5h17M0 10.75h17M0 14h17"/></svg></button>
+<div id="area"><button id="menu" aria-label="回到一覽"><svg viewBox="0 0 17 15" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M0 1h17M0 4.25h17M0 7.5h17M0 10.75h17M0 14h17"/></svg></button>
 <a id="qr" href="https://www.viyaf.org/zh/verify/" target="_blank" rel="noopener" draggable="false" aria-label="機構登記與代表權，viyaf.org/zh/verify"></a>
-<div id="tip">左滑翻頁 · 輕觸琴鍵看各檔</div>
+<div id="tip">左滑翻頁 · 輕觸琴鍵看各檔</div></div>
 </div><div id="wait"></div><div id="msg"></div></div>
 <noscript><style>#wait{display:none}#ns{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:17px;line-height:2;color:#F1DFAA}</style><div id="ns"><p>請點右上角「⋯」，<br>選擇在瀏覽器中開啟。</p></div></noscript>
 <div id="zoom"><img alt=""></div>
 <script>
 var ROWS=[116.4, 586.4, 601.4, 712.6];
-var NAME="lhDRbPCGlij4TFCxSlD3an1z4frWyqeTn9wc9ufVbSmSIG+4UZ+EnaaZeJ00cvgvzmzK1y4I7ime5UOu9943MUFq++xJk+mBnQ==";
+var NAME="qtZTdipmZ2n8Np52QVzeOOvVxuv3t4Pe93isbv9JecmnxcE9Rr8tSq1/sCMxsjnTzzQdc40h8l0ELSkx5T/YFAKuT7wjKH5Emg==";
 /* Pages are fetched one file each and opened with the key of the link. The page in view comes first, then its neighbours, three at a time;
    a file that does not arrive is asked for again. A wrong key is told apart from a slow line. */
 function LOAD(url,N,ok,fail){
@@ -68,7 +71,7 @@ function bytes(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.lengt
 var K,st=[],run=0,open_=false,q=/[?&#]p=(\d+)/.exec(location.search+location.hash),want=q?Math.max(0,Math.min(N-1,q[1]-1)):0,first=want;
 function unseal(a,tag){return crypto.subtle.decrypt({name:'AES-GCM',iv:a.subarray(0,12),additionalData:new TextEncoder().encode('viyaf-'+tag)},K,a.subarray(12))}
 function get(n){var c=window.AbortController?new AbortController():null,t=c?setTimeout(function(){c.abort()},25000):0;
-  return fetch('p'+n+'.bin',c?{signal:c.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(d){clearTimeout(t);return new Uint8Array(d)},function(e){clearTimeout(t);throw e})}
+  return fetch('w'+n+'.bin',c?{signal:c.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(d){clearTimeout(t);return new Uint8Array(d)},function(e){clearTimeout(t);throw e})}
 function next(){var b=-1,bd=99;for(var i=0;i<N;i++)if(!st[i]){var d=Math.abs(i-want)*2-(i>want?1:0);if(d<bd){bd=d;b=i}}return b}
 function pump(){while(open_&&run<3){var i=next();if(i<0)return;one(i)}}
 function one(i){var n=(i<9?'0':'')+(i+1),tries=0;st[i]=1;run++;
@@ -84,9 +87,12 @@ crypto.subtle.importKey('raw',bytes(m[1].replace(/-/g,'+').replace(/_/g,'/')+'==
 var N=15,AR=360/780,VIEW=1,$=function(i){return document.getElementById(i)};
 var room=$('room'),book=$('book'),under=$('under'),top_=$('top'),shade=$('shade'),back=$('back'),menu=$('menu'),tip=$('tip'),qr=$('qr'),zoom=$('zoom'),msg=$('msg'),wait_=$('wait');
 var uIn=under.firstElementChild,tIn=top_.firstElementChild,uImg=uIn.firstElementChild,tImg=tIn.firstElementChild,bIn=back.firstElementChild,bImg=bIn.firstElementChild;
-var url=new Array(N),W=0,H=0,cur=0,ready=false,busy=false,drag=null,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function fit(){var vw=room.clientWidth,vh=room.clientHeight,m=vw>700?28:(vh/vw>=1/AR?0:7);H=Math.min(vh-2*m,vw/AR);W=H*AR;if(W>vw){W=vw;H=W/AR}
-  book.style.width=W+'px';book.style.height=H+'px';book.style.left=(vw-W)/2+'px';book.style.top=(vh-H)/2+'px'}
+var url=new Array(N),W=0,H=0,IW=0,IH=0,OX=0,OY=0,full=false,cur=0,ready=false,busy=false,drag=null,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(){var vw=room.clientWidth,vh=room.clientHeight,r=vh/vw,m=vw>700?28:(r>=1/AR?0:7);full=vw<=700&&r>=1.45;
+  if(full){W=vw;H=vh;IW=Math.min(vw,vh*AR);IH=r>1/AR?Math.min(vh,IW/AR*1.04):vh}                    /* a screen a little taller than the page: up to 4 % higher, no more */
+  else{H=Math.min(vh-2*m,vw/AR);W=H*AR;if(W>vw){W=vw;H=W/AR}IW=W;IH=H}
+  OX=(W-IW)/2;OY=(H-IH)/2;book.classList.toggle('full',full);var c=book.style;
+  c.width=W+'px';c.height=H+'px';c.left=(vw-W)/2+'px';c.top=(vh-H)/2+'px';c.setProperty('--x',OX+'px');c.setProperty('--y',OY+'px');c.setProperty('--w',IW+'px');c.setProperty('--h',IH+'px')}
 /* one page turn: t = 0 (page a lies flat) … 1 (page a has gone, page b is open). The fold is a straight line that moves from the right edge to the left. */
 function pose(t){var f=W*(1-t),lift=W-f;                         /* f: x of the fold, lift: width of the turned part */
   top_.style.transform='translate3d('+(-lift)+'px,0,0)';tIn.style.transform='translate3d('+lift+'px,0,0)';
@@ -99,7 +105,7 @@ function put(img,i){if(i<0||i>=N)return;img.dataset.i=i;var u=url[i];if(!u){if(i
 function lay(a,b){put(tImg,a);put(bImg,a);put(uImg,b)}
 function rest(){put(tImg,cur);pose(0);put(uImg,Math.min(cur+1,N-1));put(bImg,cur);menu.classList.toggle('on',cur>VIEW);menu.style.color=cur===10?'#fff':'';qr.style.display=cur===12?'block':'none';book.setAttribute('aria-label','VIYAF，第 '+(cur+1)+' 頁，共 '+N+' 頁，左右滑動翻頁');
   if(LOAD.at)LOAD.at(cur);for(var k=-1;k<3;k++)warm(cur+k)}
-var warmed={};function warm(i){if(i<0||i>=N||warmed[i]||!url[i])return;warmed[i]=new Image();warmed[i].src=url[i];if(warmed[i].decode)warmed[i].decode().catch(function(){})}
+var warmed={};function warm(i){if(i<0||i>=N||warmed[i]||!url[i])return;var w=warmed[i]=new Image();w.src=url[i];if(w.decode)w.decode().catch(function(){})}
 function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
 function run(from,to,ms,done){busy=true;var s=null;requestAnimationFrame(function st(now){if(s===null)s=now;var p=Math.min(1,(now-s)/ms);pose(from+(to-from)*ease(p));if(p<1)requestAnimationFrame(st);else{busy=false;done()}})}
 function go(n){n=Math.max(0,Math.min(N-1,n));if(!ready||busy||n===cur)return;tip.classList.remove('on');if(LOAD.at)LOAD.at(n);var ms=still?1:620;
@@ -120,17 +126,17 @@ function up(e){if(!drag||e.pointerId!==drag.id)return;var g=drag,dt=performance.
   if(g.d>0){if(ok)run(g.p,1,420*(1-g.p)+120,function(){cur++;rest()});else run(g.p,0,260,rest)}
   else{if(ok)run(g.p,0,420*g.p+120,function(){cur--;rest()});else run(g.p,1,260,function(){rest()})}}
 var last=0,wait=0;
-function tap(e){var r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*360,y=(e.clientY-r.top)/r.height*780,now=performance.now();
+function tap(e){var r=book.getBoundingClientRect(),x=(e.clientX-r.left-OX)/IW*360,y=(e.clientY-r.top-OY)/IH*780,now=performance.now();
   if(e.target.closest&&e.target.closest('#menu')){go(VIEW);return}if(e.target===qr)return;
-  if(now-last<320){clearTimeout(wait);last=0;openZoom(x/360,y/780);return}
+  if(now-last<320){clearTimeout(wait);last=0;openZoom(Math.max(0,Math.min(1,x/360)),y/780);return}
   last=now;clearTimeout(wait);wait=setTimeout(function(){act(x,y)},x>70&&x<290&&!hot(x,y)?330:0)}
 function hot(x,y){if(cur===VIEW)return y>ROWS[0]&&y<ROWS[1]||y>ROWS[2]&&y<ROWS[3];return y>736}
 function act(x,y){
   if(cur===VIEW){if(y>ROWS[0]&&y<ROWS[1]){go(2+Math.min(6,Math.floor((y-ROWS[0])/(ROWS[1]-ROWS[0])*7)));return}if(y>ROWS[2]&&y<ROWS[3]){go(9);return}}
-  else if(y>736&&x>=0&&x<=360){go(2+Math.min(6,Math.floor(x/360*7)));return}
+  else if(y>736&&(full||x>=0&&x<=360)){go(2+(Math.floor(x/360*7)+14)%7);return}
   if(x>=290)go(cur+1);else if(x<=70)go(cur-1)}
 var zoomAt=0;
-function openZoom(fx,fy){zoomAt=performance.now();var im=zoom.firstElementChild;im.src=url[cur];zoom.classList.add('on');var w=zoom.clientWidth*2.3,h=w/AR;zoom.scrollLeft=fx*w-zoom.clientWidth/2;zoom.scrollTop=fy*h-zoom.clientHeight/2}
+function openZoom(fx,fy){zoomAt=performance.now();var im=zoom.firstElementChild;im.src=url[cur];zoom.classList.add('on');var w=zoom.clientWidth*2.3,h=w/AR;im.style.width=w+'px';im.style.height=h+'px';zoom.scrollLeft=fx*w-zoom.clientWidth/2;zoom.scrollTop=fy*h-zoom.clientHeight/2}
 zoom.addEventListener('click',function(){if(performance.now()-zoomAt>320)zoom.classList.remove('on')});
 room.addEventListener('pointerdown',down);room.addEventListener('pointermove',move);room.addEventListener('pointerup',up);room.addEventListener('pointercancel',up);
 addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);else if(e.key==='Home')go(0);else if(e.key==='Escape')zoom.classList.remove('on')});
