@@ -690,3 +690,12 @@ h3{font-weight:700;color:var(--charcoal);font-size:19px;line-height:1.4}
 .archive-page .gallery figure img{width:calc(100% - 2*var(--photo-inset));margin:var(--photo-inset) var(--photo-inset) 0;border-radius:var(--photo-radius)}
 .archive-page .gallery figure:hover img{transform:none}
 .archive-page .gallery figcaption{padding:0 var(--photo-inset) 16px}
+
+/* ---------- 2 January 2027: line breaks of headings ----------
+   Headings break into even lines. Each of the two sentences of the opening slogan keeps its own line wherever it fits;
+   size on wide screens, typeface, weight and colour are unchanged. */
+h1,h2,h3{text-wrap:balance}
+:lang(zh) .notice-bar p{text-wrap:balance;word-break:keep-all}
+@media (min-width:761px){.hero h1{width:max-content;max-width:calc(100vw - 56px);font-size:clamp(30px,calc((100vw - 56px)/21),52px)}}
+@media (min-width:520px) and (max-width:760px){.hero h1{font-size:min(30px,calc((100vw - 42px)/19.6))}}
+@media (max-width:760px){:lang(zh) .hero h1{font-size:clamp(20px,calc((100vw - 42px)/13.4),30px);letter-spacing:0}}
